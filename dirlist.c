@@ -6,7 +6,6 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <dirent.h>
-#include <string.h>
 #include <pthread.h>
 #include <time.h>
 #include <malloc.h>
