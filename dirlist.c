@@ -34,14 +34,14 @@ void *walker(void *arg) {
                         pthread_mutex_unlock(&q->mutex);
                         return NULL;
                 }
-                char proccess_job[PATH_MAX];
-                strncpy(proccess_job, q->jobs[q->head], PATH_MAX);
+                char process_job[PATH_MAX];
+                strncpy(process_job, q->jobs[q->head], PATH_MAX);
                 q->head = (q->head + 1) % 8;
                 q->count--;
                 q->active_jobs++;
                 pthread_mutex_unlock(&q->mutex);
 
-                DIR *dir = opendir(proccess_job);
+                DIR *dir = opendir(process_job);
                 if (!dir) {
                         pthread_mutex_unlock(&q->mutex);
                         printf("Not a directory");
@@ -58,7 +58,7 @@ void *walker(void *arg) {
                                         add_job, 
                                         PATH_MAX,
                                         "%s/%s", 
-                                        proccess_job, 
+                                        process_job, 
                                         e->d_name
                                 );
                                 // i should add dir/subdir or file found here 
