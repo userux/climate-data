@@ -2,6 +2,9 @@
 // 1.need to bugproofing my algorithm. there might be a case where q->count == 0 && q->done == 0
 // but no thread to signal q->not_empty which make all thread hang indefinitely. ex. if there is 
 // only 1 subfolder.
+// 2.pthread_con_t need to be initialized. but i don't do it in this code. but
+// somehow it is working. the most probable cause is that my code never 
+// reach the required condition to signal. 
 #include <linux/limits.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -119,6 +122,8 @@ int main() {
         jobs.active_jobs = 0;
         pthread_t p_walker[8];
         pthread_mutex_init(&jobs.mutex, NULL);
+        // number 2. see todo list
+        pthread_cond_init(&jobs.not_empty, NULL);
         for (int i = 0; i < 8; i++) {
                 pthread_create(&p_walker[i], NULL, walker, &jobs);
         }
